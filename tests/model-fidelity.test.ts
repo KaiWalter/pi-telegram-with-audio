@@ -15,8 +15,8 @@ import activateFoldedModelFidelity from "../folded/model-fidelity/index.ts";
 const LANE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "mf-lane-")); // no telegram.json -> sendTelegram no-ops
 process.env.PI_CODING_AGENT_DIR = LANE_DIR;
 process.env.PI_TELEGRAM_MODEL_POWER = "azure-anthropic-messages/opus-power";
-process.env.PI_TELEGRAM_MODEL_BALANCED = "azure-openai-responses/terra-balanced";
-process.env.PI_TELEGRAM_MODEL_ECO = "azure-openai-responses/mini-eco";
+process.env.PI_TELEGRAM_MODEL_BALANCED = "azure/terra-balanced";
+process.env.PI_TELEGRAM_MODEL_ECO = "azure/mini-eco";
 
 type InputHandler = (
   event: { text?: string; source?: string },
@@ -46,7 +46,7 @@ function makePi() {
 function makeCtx() {
   return {
     cwd: "/tmp/lane",
-    model: { id: "azure-openai-responses/current-model" },
+    model: { id: "azure/current-model" },
     modelRegistry: {
       find(provider: string, modelId: string) {
         return { id: `${provider}/${modelId}`, name: modelId, provider };
