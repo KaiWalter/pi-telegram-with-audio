@@ -32,8 +32,9 @@ Set `PI_TELEGRAM_AUDIO_VOICE_REPLY` in Pi settings env:
 
 This directory is intended to be canonicalized through the Pi shared-extension symlink chain:
 
-- `~/.pi/shared/extensions -> ~/nix-config/profiles/features/pi-agent/shared/extensions`
-- `~/.pi/telegram-service/extensions -> ~/.pi/shared/extensions`
+- `~/.pi/shared/extensions -> ~/nix-config/features/pi-agent/shared/extensions`
+
+The legacy generic Telegram service directory is retired; use the shared extension surface only.
 
 Reload Pi after updating:
 
